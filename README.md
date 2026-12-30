@@ -22,7 +22,7 @@ VOIDX project.
 
 ### Frontend
 
-- JavaScript Core: [@voidx.at/core](https://github.com/VOIDXProject/voidx-js) — **← You're here**
+- JavaScript Core: [@voidx.at/client](https://github.com/VOIDXProject/voidx-client) — **← You're here**
 - Lit: [@voidx.at/lit](https://github.com/VOIDXProject/voidx-lit)
 - React: [@voidx.at/react](https://github.com/VOIDXProject/voidx-react)
 - Vue 3: [@voidx.at/vue](https://github.com/VOIDXProject/voidx-vue)
