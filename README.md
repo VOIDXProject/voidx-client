@@ -1,84 +1,141 @@
-VoidCaptcha - Sends bots into the void
-======================================
-**VoidCaptcha** is a free and open source self-hosted multi-solution CAPTCHA library, which provides 
-different well-known and tested types and modes such as text and image recognition, slider puzzles, 
-proof-of-work (PoW) technique and more.
+@voidx.at/core - The JavaScript frontend
+===========================================
 
-**VoidCaptcha** is highly configurable and allows to create a perfect CAPTCHA solution, suitable for 
-your website-specific target visitors. You can also change the design and appearance to fit your 
-native theme and corporate design and you don't have to worry about GDPR or any other privacy law, 
-because **you host everything on your own server**. We do not provide a public SaaS solution, 
-however we still provide some "private" SaaS access for a few european companies and people.
+VOIDX is a free, open-source CAPTCHA system for protecting forms against automated
+submissions. You host the widget and the verification endpoint yourself. Your server can choose
+between proof of work and interactive challenges for each form.
 
-**Still not convinced?**
-- Visit [voidcaptcha.com](https://voidcaptcha.com) for more details
-- Read more about [all the Features of VoidCaptcha](https://voidcaptcha.com/features)
-- Play around in our [online Playground](https://playground.voidcaptcha.com)
-- Find a solution [to integrate VoidCaptcha on your Website](https://playground.voidcaptcha.com/integrate)
-- Ask for help [on our official Forum](https://help.voidcaptcha.com) or [write us a mail](mailto:help@voidcaptcha.com)
+This package runs the challenge in the browser, renders the widget and adds the resulting token to
+your form. It has no runtime dependencies. You can also use its headless API to build your own
+interface.
 
+- Read more at [voidx.at](https://voidx.at)
+- Check out our [demo](https://playground.voidx.at)
 
-VoidCaptcha Packages
---------------------
-**This repository contains the Front-End JavaScript library of VoidCaptcha**, to get VoidCaptcha 
-working you need a corresponding back-end library or a respective plugin / module for your Content 
-Management System or Application Framework. Below you'll find all official VoidCaptcha packages and
-libraries:
+## Libraries
 
-**Front-End**
-- [VoidCaptcha - Frontend JavaScript Library](https://github.com/VoidCaptcha/voidcaptcha) `<-` **You're here**
-- [VoidCaptcha - Vue Component](https://github.com/VoidCaptcha/voidcaptcha-vue)
-- [VoidCaptcha - WebComponent](https://github.com/VoidCaptcha/voidcaptcha-webc)
+- [@voidx.at/core](https://github.com/VOIDXProject/voidcaptcha) — The JavaScript frontend **← You're here**
+- [@voidx.at/vue](https://github.com/VOIDX/voidx-vue) — The Vue 3 adapter
+- [@voidx.at/webc](https://github.com/VOIDX/voidx-webc) — The Web Component adapter
+- [voidx.at/core](https://github.com/VOIDX/voidx.php) — The PHP backend
+- [voidx.at/laravel](https://github.com/VOIDX/laravel-voidx) — The Laravel integration
+- [VOIDX](https://voidx.at/docs) — The protocol specification
+- [@voidx.at/playground](https://playground.voidx.at) — The interactive playground
 
-**Back-End Libraries**
-- [VoidCaptcha - node.js Library](https://github.com/VoidCaptcha/voidcaptcha.js)
-- [VoidCaptcha - PHP Library](https://github.com/VoidCaptcha/voidcaptcha.php)
-- [VoidCaptcha - Python Library](https://github.com/VoidCaptcha/voidcaptcha.py)
+## Requirements
 
-**CMS Plugins**
-- PHP: [VoidCaptcha for OctoberCMS](https://github.com/VoidCaptcha/oc-voidcaptcha-plugin)
-- PHP: [VoidCaptcha for WordPress](https://github.com/VoidCaptcha/wp-voidcaptcha-plugin)
-- Python: [VoidCaptcha for DjangoCMS](https://github.com/VoidCaptcha/django-cms-voidcaptcha)
-- Python: [VoidCaptcha for Wagtail](https://github.com/VoidCaptcha/wagtail-voidcaptcha)
+- **Usage** — A modern browser with Web Workers and Web Crypto, HTTPS or localhost, and a same-origin VOIDX endpoint.
+- **Development** — Node.js 22.12 or later and npm. The package uses TypeScript 7, Vite and Vitest.
 
-**Framework Extensions**
-- PHP: [VoidCaptcha for Laravel/Lumen](https://github.com/VoidCaptcha/laravel-voidcaptcha)
-- PHP: [VoidCaptcha for SlimPHP](https://github.com/VoidCaptcha/slim-voidcaptcha)
-- Python: [VoidCaptcha for Django](https://github.com/VoidCaptcha/django-voidcaptcha)
+## Installation
 
+Build the local package from its directory.
 
-Available CAPTCHAs
-------------------
-**VoidCaptcha** differentiates between active and passive CAPTCHAs. Active types always require some 
-kind of user interaction, while passive ones do the work in the background. **VoidCaptcha** requires 
-at least one active CAPTCHA type, at least as a fallback when the passive ones do not reach an 
-appropriate 'humanity score'.
+```sh
+npm ci
+npm run build
+```
 
-**Active Types**
-- `VoidCaptcha_Image` - Find images to a similar one or a description.
-- `VoidCaptcha_Slider` - Slide a piece of an image to the right position.
-- `VoidCaptcha_Text` - A simple obscure styled text-image.
+From your application, run `npm install /path/to/voidx/_frontend/core` to use the local build. For a
+plain HTML page, serve `dist/core.js` and `dist/style.css` directly and use
+`new VOIDX.VOIDX(options)`.
 
-**Passive Types**
-- `VoidCaptcha_Detect` - Detected common browser details and track user interactions (GDPR friendly).
-- `VoidCaptcha_Pow` - Proof-of-Work technique.
+## Usage
 
+Place the widget inside the form that you want to protect.
 
-Available Versions
-------------------
-PureCAPTCHA is written fully in TypeScript and compiled in a few different versions:
+```html
+<form action="/contact" method="post">
+    <label>Email <input type="email" name="email" required></label>
+    <div id="captcha"></div>
+    <button type="submit">Send</button>
+</form>
+```
 
-- `js/pure-captcha[.min].js` - ES5-compiled vanilla JavaScript
-- `js/pure-captcha-20[.min].js` - ES2020-compiled vanilla JavaScript (Supports modern browsers only)
-- `es/pure-captcha[.min].js` - ES6-compiled ES-Module
-- `es/pure-captcha-20[.min].js` - ES2020-compiled ES-Module (Supports modern browsers only)
-- `webc/pure-captcha[.min].js` - ES6-compiled WebComponent
-- `webc/pure-captcha-20[.min].js` - ES2020-compiled WebComponent (Supports modern browsers only)
+Initialise the widget after the form is available.
 
+```ts
+import { VOIDX } from '@voidx.at/core';
+import '@voidx.at/core/style.css';
 
-Copyright & License
--------------------
-VoidCaptcha, all official VoidCaptcha packages and the official VoidCaptcha websites 
-(https://void-captcha.com) has been written and are currently maintained by [rat.md](https://rat.md).
+const captcha = new VOIDX({
+    endpoint: '/void/challenge',
+    action: 'contact',
+    trigger: 'interaction',
+    locale: 'en',
+    theme: 'auto',
+}).mount('#captcha');
+```
 
-All VoidCaptcha packages are published under the MIT license, see LICENSE.md for more details.
+The first input starts the check. The server must verify the `void` token and the `void_website`
+honeypot for the `contact` action before processing the form. A `ready` event means the token is
+available for submission. Call `markVerified()` only after the server accepts it.
+
+- Choose `click`, `auto`, `visible`, `interaction`, `submit` or `manual` as the trigger. In manual mode, await `captcha.execute()` before submitting.
+- Set `appearance` to `widget`, `checkbox`, `inline`, `compact` or `invisible`. Choose `en` or `de` for the language and `light`, `dark` or `auto` for the theme.
+- Customise the widget with `--void-primary`, `--void-background`, `--void-foreground`, `--void-border` and `--void-radius`.
+- If your content security policy restricts inline workers, serve `dist/worker.js` and set `workerUrl` to its URL.
+- For a headless client, use `createVOIDX(options)` and supply a `respond` callback for interactive tasks. Use `reset()` for a new attempt and `destroy()` when removing the form.
+
+### Appearance
+
+Widget and compact keep tasks inside the form. Checkbox shows a branded badge and inline
+uses text. Both open anchored popovers for interactive tasks. Invisible uses a modal for these
+tasks. At 640 pixels and below all three overlays open as bottom sheets. The legacy value
+`button` still selects the checkbox. Set `trigger: 'click'` to wait for an explicit click.
+
+### Optional Rust module
+
+Copy `dist/voidx.wasm` and `dist/NOTICE.md` to your own static assets directory. Configure
+the same action on the server with Argon2id enabled. The worker loads the module only for an
+Argon2id task with explicit opt-in and a same-origin URL. No automatic downgrade occurs.
+
+```ts
+new VOIDX({
+    endpoint: '/void/challenge',
+    action: 'contact',
+    wasm: true,
+    wasmUrl: '/assets/voidx.wasm',
+    maxMemoryKiB: 16384,
+    maxPasses: 2,
+    timeout: 30000,
+}).mount('#captcha');
+```
+
+The standard build uses the supplied binary. To rebuild RustCrypto Argon2id from the source
+checkout, install Rust with Cargo and run these commands from the core directory.
+
+```sh
+rustup target add wasm32-unknown-unknown
+npm run build:wasm
+npm run build
+```
+
+Use `maxBits` for SHA-256 and `maxIterations` for PBKDF2 to limit client work. The server chooses
+the actual cost. The exported `capabilities()` checks local features. Only WASM availability
+with opt-in is sent as a capability hint. With `behaviour: true`, the client also sends a boolean
+indicating interaction. It sends no key values or pointer coordinates.
+
+## Documentation
+
+See the [VOIDX documentation](https://voidx.at/docs) for widget options, events and
+custom renderers.
+
+## Testing
+
+Run the TypeScript checks and the Vitest lifecycle tests from the package directory.
+
+```sh
+npm run typecheck
+npm test
+```
+
+## Copyright & License
+
+VOIDX and all official packages are completely free to use and will never be paid software.
+
+Published under the [MIT License](./LICENSE.md).
+
+Copyright © 2021 - 2026 Sam <sam@rat.md> (https://rat.md)
+
+_rat.md is an OpenSource initiative by pytesNET._

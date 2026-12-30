@@ -1,0 +1,409 @@
+.void-widget {
+    --bg: var(--void-background, #fff);
+    --ink: var(--void-foreground, #142d35);
+    --line: var(--void-border, #d4e0df);
+    --accent: var(--void-primary, #126451);
+    position: relative;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--void-radius, 14px);
+    padding: 14px;
+    max-width: 342px;
+    box-sizing: border-box;
+    font:
+        500 15px/1.5 system-ui,
+        sans-serif;
+}
+.void-widget[data-theme='dark'] {
+    --bg: var(--void-background, #152b32);
+    --ink: var(--void-foreground, #f0faf8);
+    --line: var(--void-border, #577478);
+    --accent: var(--void-primary, #196958);
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+    .void-widget[data-theme='auto'] {
+        --bg: var(--void-background, #152b32);
+        --ink: var(--void-foreground, #f0faf8);
+        --line: var(--void-border, #577478);
+        color-scheme: dark;
+    }
+}
+.void-widget [hidden] {
+    display: none;
+}
+.void-widget button,
+.void-widget input {
+    box-sizing: border-box;
+    font: inherit;
+    max-width: 100%;
+    accent-color: var(--accent);
+}
+.void-widget button {
+    background: var(--accent);
+    border: 1px solid transparent;
+    color: white;
+    padding: 9px 14px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+.void-widget :focus-visible {
+    outline: 3px solid #438bea;
+    outline-offset: 3px;
+}
+.void-widget[data-trigger='visible'][data-state='idle'] {
+    position: relative;
+    min-height: 1px;
+}
+.void-widget button {
+    transition:
+        background-color 0.16s ease,
+        box-shadow 0.16s ease;
+}
+@media (hover: hover) {
+    .void-widget button:enabled:hover {
+        box-shadow: inset 0 0 0 100vmax #00000014;
+    }
+    .void-widget .void-grid button:hover img {
+        filter: brightness(0.87);
+    }
+}
+.void-slider > img:first-child {
+    filter: brightness(0.72);
+}
+
+.void-widget[data-state='ready'] [role='status']::before,
+.void-widget[data-state='verified'] [role='status']::before {
+    content: '✓ ';
+    font-weight: bold;
+}
+
+.void-widget:is([data-appearance='inline'], [data-appearance='invisible']) {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+}
+.void-widget .void-trap {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+.void-panel:not(:empty) {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+}
+.void-panel > button + button {
+    background: transparent;
+    color: inherit;
+    border-color: var(--line);
+}
+.void-panel input {
+    padding: 10px;
+    width: 100%;
+    min-height: 44px;
+}
+.void-frame {
+    position: relative;
+    width: min(100%, 300px);
+    margin: auto;
+    overflow: hidden;
+    border-radius: 8px;
+    direction: ltr;
+}
+.void-widget img {
+    width: 100%;
+    display: block;
+}
+.void-frame .void-piece {
+    position: absolute;
+    width: 16%;
+    filter: drop-shadow(0 2px 3px #000b);
+}
+.void-rotation {
+    width: min(100%, 210px);
+    border-radius: 50%;
+}
+.void-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+.void-panel .void-grid button {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+.void-grid [aria-pressed='true']::after {
+    content: '✓';
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    color: #fff;
+    background: #126451;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+}
+
+.void-widget[data-appearance='widget']::before {
+    content: '◩ VOIDX';
+    float: right;
+    font: 700 11px/1.8 system-ui;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+}
+.void-widget[data-appearance='compact'] {
+    width: min(255px, 100%);
+    padding: 10px;
+    font-size: 13px;
+}
+.void-widget[data-appearance='compact'] .void-panel {
+    gap: 6px;
+}
+.void-widget[data-appearance='compact'] button {
+    padding: 5px 8px;
+}
+
+.void-widget[data-appearance='compact'] .void-panel input {
+    min-height: 34px;
+    padding: 5px;
+}
+.void-widget[data-appearance='compact'] .void-rotation {
+    width: min(170px, 100%);
+}
+.void-widget[data-appearance='inline'] {
+    width: fit-content;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.void-widget[data-appearance='inline'] > button {
+    background: transparent;
+    padding: 3px 0;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.void-widget[data-appearance='checkbox'] {
+    width: min(320px, 100%);
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+}
+.void-widget[data-appearance='checkbox'] > button {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    gap: 4px 11px;
+    align-items: center;
+    width: 100%;
+    padding: 12px 14px 9px;
+    color: inherit;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: var(--void-radius, 10px);
+    font-weight: 600;
+    opacity: 1;
+}
+.void-widget[data-appearance='checkbox'] > button:disabled {
+    cursor: default;
+}
+.void-widget[data-appearance='checkbox'] > button::before {
+    content: '';
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    border: 2px solid color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: 6px;
+}
+.void-widget[data-appearance='checkbox'] > button[aria-checked='true']::before {
+    content: '✓';
+    font-size: 16px;
+    line-height: 1;
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.void-widget[data-appearance='checkbox']:not([data-state='interactive'])
+    > button[aria-checked='false']:disabled::before {
+    border-radius: 50%;
+    border-color: var(--line);
+    border-top-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .void-widget[data-appearance='checkbox']:not([data-state='interactive'])
+        > button[aria-checked='false']:disabled::before {
+        animation: void-turn 1s linear infinite;
+    }
+}
+@keyframes void-turn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.void-widget[data-appearance='checkbox'] > button::after {
+    content: '';
+    grid-area: 1 / 3;
+    background: currentColor;
+    width: 24px;
+    height: 24px;
+    opacity: 0.75;
+    clip-path: polygon(
+        50% 0,
+        95% 16%,
+        89% 65%,
+        50% 100%,
+        11% 65%,
+        5% 16%,
+        26% 24%,
+        50% 75%,
+        76% 21%,
+        61% 21%,
+        50% 48%,
+        39% 21%,
+        26% 24%,
+        5% 16%
+    );
+}
+.void-widget[data-appearance='checkbox'] small {
+    grid-column: 1 / -1;
+    text-align: right;
+    font: 500 11px/1.3 system-ui;
+    opacity: 0.78;
+}
+.void-widget[data-appearance='invisible']:not([data-trigger='click'])[data-state='idle'] > button {
+    display: none;
+}
+.void-widget:is([data-appearance='checkbox'], [data-appearance='invisible']) > [role='status'] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+.void-widget .void-layer {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--bg);
+    border-radius: 18px;
+    box-shadow:
+        0 12px 48px #0f172a30,
+        0 2px 8px #0f172a12;
+    width: min(342px, calc(100vw - 24px));
+    box-sizing: border-box;
+    overflow: visible;
+    font:
+        500 14px/1.5 system-ui,
+        sans-serif;
+}
+.void-widget .void-layer .void-panel {
+    margin: 0;
+    box-sizing: border-box;
+    max-height: min(var(--available, 100dvh), calc(100dvh - 26px));
+    padding: 20px;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.void-layer .void-panel > strong {
+    padding-right: 30px;
+    font-size: 15px;
+}
+.void-widget .void-close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 36px;
+    height: 36px;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    font: 400 23px/1 system-ui;
+}
+.void-widget .void-layer[popover] {
+    inset: auto;
+    margin: 0;
+}
+.void-layer[data-arrow]::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    position: absolute;
+    background: var(--bg);
+    border-left: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    pointer-events: none;
+}
+.void-layer[data-arrow='left']::before {
+    left: 0;
+    top: var(--tip);
+    transform: translate(-54%, -50%) rotate(-45deg);
+}
+.void-layer[data-arrow='right']::before {
+    right: 0;
+    top: var(--tip);
+    transform: translate(54%, -50%) rotate(135deg);
+}
+.void-layer[data-arrow='top']::before {
+    top: 0;
+    left: var(--tip);
+    transform: translate(-50%, -54%) rotate(45deg);
+}
+.void-layer[data-arrow='bottom']::before {
+    bottom: 0;
+    left: var(--tip);
+    transform: translate(-50%, 54%) rotate(225deg);
+}
+.void-widget dialog::backdrop {
+    background: #0b152a80;
+}
+.void-widget .void-panel input[type='text'] {
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+}
+@media (max-width: 640px) {
+    .void-widget .void-layer:is(dialog, [popover]) {
+        inset: auto 0 0 !important;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 100%;
+        max-height: none;
+        border-radius: 22px 22px 0 0;
+        border-bottom: 0;
+    }
+    .void-widget .void-layer::backdrop {
+        background: #0b152a80;
+    }
+    .void-widget .void-layer::before {
+        content: '';
+        position: absolute;
+        inset: 8px auto auto 50%;
+        width: 38px;
+        height: 4px;
+        border: 0;
+        border-radius: 4px;
+        transform: translateX(-50%);
+        background: var(--line);
+    }
+    .void-widget .void-layer .void-panel {
+        max-height: 92dvh;
+        padding: 26px max(18px, calc((100% - 320px) / 2)) calc(18px + env(safe-area-inset-bottom));
+    }
+    .void-widget .void-close {
+        top: 18px;
+    }
+    body:has(dialog.void-layer[open]) {
+        overflow: hidden;
+    }
+}
