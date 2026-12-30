@@ -51,7 +51,7 @@ export default defineConfig({
                     entry: 'src/index.ts',
                     name: 'VOIDX',
                     formats: ['es', 'cjs', 'iife'],
-                    fileName: (format) => format === 'iife' ? 'core.js' : (format === 'es' ? 'index.js' : 'index.cjs'),
+                    fileName: (format) => format === 'iife' ? 'voidx.js' : (format === 'es' ? 'index.js' : 'index.cjs'),
                 },
             },
         },

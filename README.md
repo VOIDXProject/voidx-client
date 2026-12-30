@@ -1,5 +1,5 @@
-@voidx.at/core - The JavaScript frontend
-========================================
+@voidx.at/client - The JavaScript frontend
+==========================================
 
 VOIDX is a free, open-source CAPTCHA system for protecting forms against automated submissions. You 
 host the widget and the verification endpoint yourself. Your server can choose between proof of work 
@@ -44,19 +44,18 @@ VOIDX project.
 
 ## Requirements
 
-Works in modern browsers with Web Workers and Web Crypto, HTTPS or localhost, and a same-origin 
-VOIDX endpoint. For the package development we use TypeScript 7, Vite and Vitest.
+Use a browser with Web Workers and Web Crypto over HTTPS or localhost. Serve the VOIDX endpoint from 
+the same origin as your form.
 
-- **Development** — Node.js 24+ (w/ npm)
-- **Development** — Rust 1.85+ (w/ Cargo and `wasm32-unknown-unknown` target)
+- **Development** — Node.js 24+ and npm.
+- **Optional** — Rust 1.85+, Cargo and `wasm32-unknown-unknown` to rebuild the supplied WASM file.
 
 ## Installation
 
-Build the local package from its directory.
+Install the client with npm or use the standalone browser script below.
 
 ```sh
-npm ci
-npm run build
+npm install @voidx.at/client
 ```
 
 ## Usage
@@ -74,64 +73,56 @@ Place the widget inside the form that you want to protect.
 Initialise the widget after the form is available.
 
 ```ts
-import { VOIDX } from '@voidx.at/core';
-import '@voidx.at/core/style.css';
+import { VOIDX } from '@voidx.at/client';
+import '@voidx.at/client/style.css';
 
-const captcha = new VOIDX({
-    endpoint: '/void/challenge',
-    action: 'contact',
-    trigger: 'interaction',
-    locale: 'en',
-    theme: 'auto',
+new VOIDX({ 
+    action: 'contact', 
+    endpoint: '/void/challenge', 
+    trigger: 'click'
 }).mount('#captcha');
 ```
 
-The first input starts the check. The server must verify the `void` token and the `void_website`
-honeypot for the `contact` action before processing the form. A `ready` event means the token is
-available for submission. Call `markVerified()` only after the server accepts it.
+Before processing the form, verify the `void` token and `void_website` honeypot on the server
+for the `contact` action.
 
-### Rust module
+### Browser without a bundler
 
-Copy `dist/voidx.wasm` to your own static assets directory. Configure the same action on the server 
-with Argon2id enabled. The worker loads the module only for an Argon2id task with explicit opt-in 
-and a same-origin URL. No automatic downgrade occurs.
+Copy `voidx.js` and `style.css` from the package’s `dist/` directory to `/assets/`. The standalone 
+script exposes `window.VOIDX` and includes the default worker.
 
-```ts
-new VOIDX({
-    endpoint: '/void/challenge',
-    action: 'contact',
-    wasm: true,
-    wasmUrl: '/assets/voidx.wasm',
-    maxMemoryKiB: 16384,
-    maxPasses: 2,
-    timeout: 30000,
-}).mount('#captcha');
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+    <div id="captcha"></div>
+
+    <script src="/assets/voidx.js"></script>
+    <script>
+        VOIDX.createVOIDX({ 
+            action: 'contact', 
+            endpoint: '/void/challenge', 
+            trigger: 'click' 
+        }).mount('#captcha');
+    </script>
+</body>
+</html>
 ```
-
-The standard build uses the supplied binary. To rebuild RustCrypto Argon2id from the source
-checkout, install Rust 1.85 or later via [rustup](https://rustup.rs/) and run these commands
-from the client directory.
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm run build:wasm
-npm run build
-```
-
-Use `maxBits` for SHA-256 and `maxIterations` for PBKDF2 to limit client work. The server chooses
-the actual cost. The exported `capabilities()` checks local features. Only WASM availability
-with opt-in is sent as a capability hint. With `behaviour: true`, the client also sends a boolean
-indicating interaction. It sends no key values or pointer coordinates.
 
 ## Documentation
 
-See the [VOIDX documentation](https://voidx.at/docs) for widget options, events and custom renderers.
+The client includes an optional Rust module for Argon2id via WebAssembly. See the
+[VOIDX documentation](https://voidx.at/docs) for setup, widget options and events.
 
 ## Testing
 
-Run the TypeScript checks and the Vitest lifecycle tests from the package directory.
+Run the type checks and Vitest suite from the package directory.
 
 ```sh
+npm ci
 npm run typecheck
 npm test
 ```

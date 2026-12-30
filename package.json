@@ -41,6 +41,8 @@
     ],
     "main": "./dist/index.cjs",
     "module": "./dist/index.js",
+    "unpkg": "./dist/voidx.js",
+    "jsdelivr": "./dist/voidx.js",
     "types": "./dist/index.d.ts",
     "exports": {
         ".": {
