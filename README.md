@@ -1,5 +1,5 @@
 @voidx.at/core - The JavaScript frontend
-===========================================
+========================================
 
 VOIDX is a free, open-source CAPTCHA system for protecting forms against automated
 submissions. You host the widget and the verification endpoint yourself. Your server can choose
@@ -10,17 +10,37 @@ your form. It has no runtime dependencies. You can also use its headless API to 
 interface.
 
 - Read more at [voidx.at](https://voidx.at)
-- Check out our [demo](https://playground.voidx.at)
+- Check out our [demo](https://voidx.at/playground)
 
 ## Libraries
 
-- [@voidx.at/core](https://github.com/VOIDXProject/voidcaptcha) — The JavaScript frontend **← You're here**
-- [@voidx.at/vue](https://github.com/VOIDX/voidx-vue) — The Vue 3 adapter
-- [@voidx.at/webc](https://github.com/VOIDX/voidx-webc) — The Web Component adapter
-- [voidx.at/core](https://github.com/VOIDX/voidx.php) — The PHP backend
-- [voidx.at/laravel](https://github.com/VOIDX/laravel-voidx) — The Laravel integration
-- [VOIDX](https://voidx.at/docs) — The protocol specification
-- [@voidx.at/playground](https://playground.voidx.at) — The interactive playground
+The [VOIDXProject organisation](https://github.com/VOIDXProject) hosts all official packages of the
+VOIDX project.
+
+- [Specification](https://github.com/VOIDXProject/voidx-specification)
+- [Integration Examples](https://github.com/VOIDXProject/voidx-examples)
+
+### Frontend
+
+- JavaScript Core: [@voidx.at/core](https://github.com/VOIDXProject/voidcaptcha) — **← You're here**
+- Lit: [@voidx.at/lit](https://github.com/VOIDXProject/voidx-lit)
+- React: [@voidx.at/react](https://github.com/VOIDXProject/voidx-react)
+- Vue 3: [@voidx.at/vue](https://github.com/VOIDXProject/voidx-vue)
+- Web Component: [@voidx.at/webc](https://github.com/VOIDXProject/voidx-webc)
+
+### Backend
+
+- TypeScript: [@voidx.at/server](https://github.com/VOIDXProject/voidx-server)
+    - Adonis: [@voidx.at/adonis](https://github.com/VOIDXProject/voidx-adonis)
+- PHP: [voidx.at/core](https://github.com/VOIDXProject/voidx-php)
+    - Laravel: [voidx.at/laravel](https://github.com/VOIDXProject/voidx-laravel)
+    - OctoberCMS: [ratmd/voidx-plugin](https://github.com/VOIDXProject/voidx-octobercms)
+    - WordPress: [voidx](https://github.com/VOIDXProject/voidx-wordpress)
+- Python: [voidx](https://github.com/VOIDXProject/voidx-python)
+    - Django: [django-voidx](https://github.com/VOIDXProject/voidx-django)
+    - Dhango CMS: [djangocms-voidx](https://github.com/VOIDXProject/voidx-djangocms)
+    - Wagtail: [wagtail-voidx](https://github.com/VOIDXProject/voidx-wagtail)
+- Rust: [voidx](https://github.com/VOIDXProject/voidx-rust)
 
 ## Requirements
 
