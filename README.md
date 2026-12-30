@@ -22,7 +22,7 @@ VOIDX project.
 
 ### Frontend
 
-- JavaScript Core: [@voidx.at/core](https://github.com/VOIDXProject/voidcaptcha) — **← You're here**
+- JavaScript Core: [@voidx.at/core](https://github.com/VOIDXProject/voidx-js) — **← You're here**
 - Lit: [@voidx.at/lit](https://github.com/VOIDXProject/voidx-lit)
 - React: [@voidx.at/react](https://github.com/VOIDXProject/voidx-react)
 - Vue 3: [@voidx.at/vue](https://github.com/VOIDXProject/voidx-vue)
@@ -34,7 +34,7 @@ VOIDX project.
     - Adonis: [@voidx.at/adonis](https://github.com/VOIDXProject/voidx-adonis)
 - PHP: [voidx.at/core](https://github.com/VOIDXProject/voidx-php)
     - Laravel: [voidx.at/laravel](https://github.com/VOIDXProject/voidx-laravel)
-    - OctoberCMS: [ratmd/voidx-plugin](https://github.com/VOIDXProject/voidx-octobercms)
+    - OctoberCMS: [RatMD.VoidX](https://github.com/VOIDXProject/voidx-octobercms)
     - WordPress: [voidx](https://github.com/VOIDXProject/voidx-wordpress)
 - Python: [voidx](https://github.com/VOIDXProject/voidx-python)
     - Django: [django-voidx](https://github.com/VOIDXProject/voidx-django)
