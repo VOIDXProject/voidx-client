@@ -1,16 +1,16 @@
 @voidx.at/core - The JavaScript frontend
 ========================================
 
-VOIDX is a free, open-source CAPTCHA system for protecting forms against automated
-submissions. You host the widget and the verification endpoint yourself. Your server can choose
-between proof of work and interactive challenges for each form.
+VOIDX is a free, open-source CAPTCHA system for protecting forms against automated submissions. You 
+host the widget and the verification endpoint yourself. Your server can choose between proof of work 
+and interactive challenges for each form.
 
 This package runs the challenge in the browser, renders the widget and adds the resulting token to
 your form. It has no runtime dependencies. You can also use its headless API to build your own
 interface.
 
 - Read more at [voidx.at](https://voidx.at)
-- Check out our [demo](https://voidx.at/playground)
+- Check out our [playground](https://voidx.at/playground)
 
 ## Libraries
 
@@ -30,22 +30,25 @@ VOIDX project.
 
 ### Backend
 
-- TypeScript: [@voidx.at/server](https://github.com/VOIDXProject/voidx-server)
+- Node/Deno: [@voidx.at/server](https://github.com/VOIDXProject/voidx-server)
     - Adonis: [@voidx.at/adonis](https://github.com/VOIDXProject/voidx-adonis)
-- PHP: [voidx.at/core](https://github.com/VOIDXProject/voidx-php)
+- PHP: [voidx.at/server](https://github.com/VOIDXProject/voidx-php)
     - Laravel: [voidx.at/laravel](https://github.com/VOIDXProject/voidx-laravel)
     - OctoberCMS: [RatMD.VoidX](https://github.com/VOIDXProject/voidx-octobercms)
     - WordPress: [voidx](https://github.com/VOIDXProject/voidx-wordpress)
-- Python: [voidx](https://github.com/VOIDXProject/voidx-python)
+- Python: [voidx-server](https://github.com/VOIDXProject/voidx-python)
     - Django: [django-voidx](https://github.com/VOIDXProject/voidx-django)
-    - Dhango CMS: [djangocms-voidx](https://github.com/VOIDXProject/voidx-djangocms)
+    - Django CMS: [djangocms-voidx](https://github.com/VOIDXProject/voidx-djangocms)
     - Wagtail: [wagtail-voidx](https://github.com/VOIDXProject/voidx-wagtail)
-- Rust: [voidx](https://github.com/VOIDXProject/voidx-rust)
+- Rust: [voidx-server](https://github.com/VOIDXProject/voidx-rust)
 
 ## Requirements
 
-- **Usage** — A modern browser with Web Workers and Web Crypto, HTTPS or localhost, and a same-origin VOIDX endpoint.
-- **Development** — Node.js 22.12 or later and npm. The package uses TypeScript 7, Vite and Vitest.
+Works in modern browsers with Web Workers and Web Crypto, HTTPS or localhost, and a same-origin 
+VOIDX endpoint. For the package development we use TypeScript 7, Vite and Vitest.
+
+- **Development** — Node.js 24+ (w/ npm)
+- **Development** — Rust 1.85+ (w/ Cargo and `wasm32-unknown-unknown` target)
 
 ## Installation
 
@@ -55,10 +58,6 @@ Build the local package from its directory.
 npm ci
 npm run build
 ```
-
-From your application, run `npm install /path/to/voidx/_frontend/core` to use the local build. For a
-plain HTML page, serve `dist/core.js` and `dist/style.css` directly and use
-`new VOIDX.VOIDX(options)`.
 
 ## Usage
 
@@ -91,24 +90,11 @@ The first input starts the check. The server must verify the `void` token and th
 honeypot for the `contact` action before processing the form. A `ready` event means the token is
 available for submission. Call `markVerified()` only after the server accepts it.
 
-- Choose `click`, `auto`, `visible`, `interaction`, `submit` or `manual` as the trigger. In manual mode, await `captcha.execute()` before submitting.
-- Set `appearance` to `widget`, `checkbox`, `inline`, `compact` or `invisible`. Choose `en` or `de` for the language and `light`, `dark` or `auto` for the theme.
-- Customise the widget with `--void-primary`, `--void-background`, `--void-foreground`, `--void-border` and `--void-radius`.
-- If your content security policy restricts inline workers, serve `dist/worker.js` and set `workerUrl` to its URL.
-- For a headless client, use `createVOIDX(options)` and supply a `respond` callback for interactive tasks. Use `reset()` for a new attempt and `destroy()` when removing the form.
+### Rust module
 
-### Appearance
-
-Widget and compact keep tasks inside the form. Checkbox shows a branded badge and inline
-uses text. Both open anchored popovers for interactive tasks. Invisible uses a modal for these
-tasks. At 640 pixels and below all three overlays open as bottom sheets. The legacy value
-`button` still selects the checkbox. Set `trigger: 'click'` to wait for an explicit click.
-
-### Optional Rust module
-
-Copy `dist/voidx.wasm` and `dist/NOTICE.md` to your own static assets directory. Configure
-the same action on the server with Argon2id enabled. The worker loads the module only for an
-Argon2id task with explicit opt-in and a same-origin URL. No automatic downgrade occurs.
+Copy `dist/voidx.wasm` to your own static assets directory. Configure the same action on the server 
+with Argon2id enabled. The worker loads the module only for an Argon2id task with explicit opt-in 
+and a same-origin URL. No automatic downgrade occurs.
 
 ```ts
 new VOIDX({
@@ -123,7 +109,8 @@ new VOIDX({
 ```
 
 The standard build uses the supplied binary. To rebuild RustCrypto Argon2id from the source
-checkout, install Rust with Cargo and run these commands from the core directory.
+checkout, install Rust 1.85 or later via [rustup](https://rustup.rs/) and run these commands
+from the client directory.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -138,8 +125,7 @@ indicating interaction. It sends no key values or pointer coordinates.
 
 ## Documentation
 
-See the [VOIDX documentation](https://voidx.at/docs) for widget options, events and
-custom renderers.
+See the [VOIDX documentation](https://voidx.at/docs) for widget options, events and custom renderers.
 
 ## Testing
 
@@ -154,8 +140,7 @@ npm test
 
 VOIDX and all official packages are completely free to use and will never be paid software.
 
-Published under the [MIT License](./LICENSE.md).
-
+Published under the [MIT License](./LICENSE.md).  \
 Copyright © 2021 - 2026 Sam <sam@rat.md> (https://rat.md)
 
 _rat.md is an OpenSource initiative by pytesNET._

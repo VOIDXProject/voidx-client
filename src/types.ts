@@ -1,4 +1,5 @@
 export type Trigger = 'click' | 'interaction' | 'manual' | 'visible' | 'submit' | 'auto';
+
 export type State =
     | 'idle'
     | 'requesting'
@@ -10,6 +11,7 @@ export type State =
     | 'expired'
     | 'error'
     | 'cancelled';
+
 export type Task = {
     id: string;
     type: string;
@@ -17,6 +19,7 @@ export type Task = {
     alternative: boolean;
     params: Record<string, unknown>;
 };
+
 export type Options = {
     endpoint: string;
     action?: string;
@@ -37,5 +40,7 @@ export type Options = {
     maxPasses?: number;
     respond?: (task: Task, signal: AbortSignal) => Promise<unknown>;
 };
+
 export type EventName = State | 'init' | 'reset' | 'destroy' | 'statechange';
+
 export type Listener = (state: State, proof: string | null) => void;

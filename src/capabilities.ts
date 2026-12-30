@@ -1,5 +1,6 @@
-/** Inspect local features without transmitting a browser fingerprint.
- * @returns Availability flags for the current browser.
+/**
+ * Inspect local features without transmitting a browser fingerprint.
+ * @returns {Record<string, boolean>} Availability flags for the current browser.
  */
 export function capabilities() {
     return {

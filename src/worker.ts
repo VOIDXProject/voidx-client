@@ -9,11 +9,12 @@ type Work = {
     module?: ArrayBuffer;
 };
 
-/** Decode fixed-size public challenge bytes.
+/**
+ * Decode fixed-size public challenge bytes.
  * @param hex Encoded bytes.
  * @param size Expected length.
- * @returns Native bytes.
- * @throws Error For malformed input.
+ * @returns {Uint8Array} Native bytes.
+ * @throws {Error} If the hexadecimal input is malformed.
  */
 function decode(hex: string, size: number) {
     if (hex.length !== size * 2 || !/^[0-9a-f]+$/.test(hex)) {
@@ -28,10 +29,11 @@ function decode(hex: string, size: number) {
     return bytes;
 }
 
-/** Execute a bounded native or RustCrypto derivation.
+/**
+ * Execute a bounded native or RustCrypto derivation.
  * @param work Server parameters and optional locally supplied module.
- * @returns The hexadecimal proof.
- * @throws Error When parameters exceed the supported bounds.
+ * @returns {Promise<string>} The hexadecimal proof.
+ * @throws {Error} If the work parameters or WASM module are invalid.
  */
 async function derive(work: Work) {
     const seed = decode(work.seed, 32);
@@ -86,9 +88,10 @@ async function derive(work: Work) {
     return result;
 }
 
-/** Compute a VOIDX stamp off the main thread using the native digest API.
+/**
+ * Compute a VOIDX stamp off the main thread using the native digest API.
  * @param event Server-issued challenge parameters.
- * @returns Completion when the stamp is posted.
+ * @returns {Promise<void>} Completion when the stamp is posted.
  */
 self.onmessage = async function solve(event: MessageEvent<Work>) {
     const { seed, bits, type } = event.data;

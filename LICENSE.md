@@ -1,6 +1,5 @@
 MIT License
 
-Copyright (c) 2021 - 2023 rat.md <info@rat.md>, voidcaptcha.com <info@voidcaptcha.com>
 Copyright © 2021 - 2026 Sam <sam@rat.md> (https://rat.md)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

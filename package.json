@@ -1,8 +1,41 @@
 {
-    "name": "@voidx.at/core",
-    "version": "0.1.0",
+    "name": "@voidx.at/client",
     "type": "module",
+    "version": "0.1.0",
+    "description": "The official JavaScript client for VOIDX, a free, open-source and self-hosted CAPTCHA and bot protection system.",
+    "keywords": [
+        "voidx",
+        "captcha",
+        "bot-protection",
+        "anti-spam",
+        "self-hosted",
+        "proof-of-work",
+        "typescript",
+        "javascript",
+        "web-worker",
+        "webassembly",
+        "argon2id"
+    ],
+    "homepage": "https://voidx.at",
     "license": "MIT",
+    "author": "Sam <sam@rat.md> (https://rat.md)",
+    "bugs": {
+        "url": "https://www.github.com/VOIDXProject/voidx-client/issues",
+        "email": "info@rat.md"
+    },
+    "funding": [
+        {
+            "type": "buymeacoffee",
+            "url": "https://buymeacoff.ee/ratmd"
+        }
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/VOIDXProject/voidx-client.git"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "files": [
         "dist"
     ],
@@ -16,24 +49,21 @@
             "require": "./dist/index.cjs"
         },
         "./style.css": "./dist/style.css",
-        "./voidx.wasm": "./dist/voidx.wasm",
-        "./NOTICE.md": "./dist/NOTICE.md"
+        "./voidx.wasm": "./dist/voidx.wasm"
     },
     "scripts": {
-        "build": "node build.mjs && tsc -p tsconfig.json",
+        "build": "vite build && tsc -p tsconfig.json",
+        "build:wasm": "node vite.config.ts --wasm",
         "typecheck": "tsc -p tsconfig.json --noEmit",
-        "test": "vitest run",
-        "build:wasm": "cargo build --manifest-path wasm/Cargo.toml --release --locked --target wasm32-unknown-unknown && node wasm/copy.mjs"
+        "test": "vitest run"
+    },
+    "engines": {
+        "node": ">=24"
     },
     "devDependencies": {
         "vite": "^8.4.6",
         "typescript": "^7.1.0",
         "prettier": "^3.10.3",
         "vitest": "^5.1.2"
-    },
-    "homepage": "https://voidx.at",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/VOIDXProject/voidcaptcha.git"
     }
 }

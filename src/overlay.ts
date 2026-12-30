@@ -1,8 +1,10 @@
 import { button } from './visual';
 
-/** Place a popover alongside its anchor or above/below it when space is limited.
+/**
+ * Place a popover alongside its anchor or above/below it when space is limited.
  * @param anchor Visible status or badge.
  * @param layer Open top-layer element.
+ * @returns {void}
  */
 function position(anchor: HTMLElement, layer: HTMLElement) {
     const rect = anchor.getBoundingClientRect();
@@ -47,12 +49,13 @@ function position(anchor: HTMLElement, layer: HTMLElement) {
     );
 }
 
-/** Present the active task in a native modal or an anchored desktop popover.
+/**
+ * Present the active task in a native modal or an anchored desktop popover.
  * @param root Widget containing the anchor.
  * @param panel Rendered task controls.
  * @param label Localised close label.
  * @param dismiss Cancel the attempt.
- * @returns Cleanup for completion, cancellation or unmount.
+ * @returns {() => void} Cleanup for completion, cancellation or unmount.
  */
 export function openOverlay(root: HTMLElement, panel: HTMLElement, label: string, dismiss: () => void) {
     const modal =
@@ -79,7 +82,6 @@ export function openOverlay(root: HTMLElement, panel: HTMLElement, label: string
     } else {
         layer.setAttribute('role', 'dialog');
         layer.setAttribute('popover', 'auto');
-        /** Keep cancellation in sync with native Escape and outside clicks. */
         layer.addEventListener(
             'toggle',
             () => {
@@ -91,7 +93,6 @@ export function openOverlay(root: HTMLElement, panel: HTMLElement, label: string
         );
         layer.showPopover();
 
-        /** Re-anchor when images load or the viewport changes. */
         const update = () => {
             if (!signal.aborted) {
                 position(root, layer);
@@ -106,7 +107,10 @@ export function openOverlay(root: HTMLElement, panel: HTMLElement, label: string
     }
     panel.querySelector<HTMLElement>('input,button')?.focus({ preventScroll: true });
 
-    /** Release the top layer before restoring the empty panel to its widget. */
+    /**
+     * Release the top layer before restoring the empty panel to its widget.
+     * @returns {void}
+     */
     return () => {
         controller.abort();
         observer?.disconnect();

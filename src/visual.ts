@@ -59,9 +59,10 @@ export const locales = {
     },
 } satisfies Record<string, Record<State, string> & Record<string, string>>;
 
-/** Create a non-submitting button.
+/**
+ * Create a non-submitting button.
  * @param text Visible label.
- * @returns Native button.
+ * @returns {HTMLButtonElement} Native button.
  */
 export function button(text: string) {
     const node = document.createElement('button');
@@ -70,9 +71,11 @@ export function button(text: string) {
     return node;
 }
 
-/** Render a server-issued raster image.
+/**
+ * Render a server-issued raster image.
  * @param src PNG data URL.
- * @returns A decorative image.
+ * @returns {HTMLImageElement} A decorative image.
+ * @throws {Error} If the source is not a PNG data URL.
  */
 function picture(src: unknown) {
     if (typeof src !== 'string' || !src.startsWith('data:image/png;base64,')) {
@@ -85,13 +88,14 @@ function picture(src: unknown) {
     return img;
 }
 
-/** Render a keyboard-operable task until an answer or cancellation.
+/**
+ * Render a keyboard-operable task until an answer or cancellation.
  * @param panel Interactive region.
  * @param task Public parameters.
  * @param lang Widget messages.
  * @param signal Current operation.
  * @param restart Replace the task.
- * @returns The selected answer.
+ * @returns {Promise<unknown>} The selected answer.
  */
 export function renderTask(
     panel: HTMLElement,
@@ -122,7 +126,6 @@ export function renderTask(
             tile.setAttribute('aria-label', lang.tile + ' ' + (index + 1));
             tile.setAttribute('aria-pressed', 'false');
             tile.append(picture(src));
-            /** Toggle an individual selection. */
             tile.onclick = () => {
                 if (!selected.delete(index)) {
                     selected.add(index);
@@ -161,13 +164,10 @@ export function renderTask(
                 piece.className = 'void-piece';
                 piece.style.top = (Number(p.y) / 160) * 100 + '%';
                 frame.append(piece);
-
-                /** Align a tile in the original coordinate system. */
                 input.oninput = () => {
                     piece.style.left = (input.valueAsNumber / 300) * 100 + '%';
                 };
             } else {
-                /** Preview the current clockwise angle. */
                 input.oninput = () => {
                     base.style.transform = 'rotate(' + input.value + 'deg)';
                 };
@@ -176,33 +176,41 @@ export function renderTask(
     }
 
     const refresh = button(lang.reload);
-    /** Replace the current visual task. */
+
     refresh.onclick = () => restart(false);
     panel.append(submit, refresh);
     if (task.alternative) {
         const alt = button(lang.alternative);
-        /** Use a server-approved nonvisual alternative. */
         alt.onclick = () => restart(true);
         panel.append(alt);
     }
 
-    /** Wait for a button or keyboard confirmation. */
+    /**
+     * Wait for a button or keyboard confirmation.
+     * @param resolve Complete the pending operation.
+     * @param reject Reject the pending operation.
+     * @returns {void}
+     */
     return new Promise<unknown>((resolve, reject) => {
-        /** Collect only the current answer. */
+        /**
+         * Collect only the current answer.
+         * @returns {void}
+         */
         submit.onclick = () => {
             resolve(
                 type === 'images'
-                    ? [...selected].sort(
-                          /** Sort by numeric tile position. */
-                          (a, b) => a - b,
-                      )
+                    ? [...selected].sort((a, b) => a - b)
                     : type === 'text'
                       ? input.value
                       : input.valueAsNumber,
             );
         };
 
-        /** Keep Enter local to the task. */
+        /**
+         * Keep Enter local to the task.
+         * @param e Keyboard input for this task.
+         * @returns {void}
+         */
         input.onkeydown = (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault();
@@ -210,7 +218,10 @@ export function renderTask(
             }
         };
 
-        /** Discard stale answers. */
+        /**
+         * Discard stale answers.
+         * @returns {void}
+         */
         signal.addEventListener(
             'abort',
             () => {
